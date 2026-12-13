@@ -35,6 +35,8 @@ node easy-mcp.js /path/to/your/project
 
 On startup, Easy MCP binds `127.0.0.1:9494`, starts the selected tunnel, checks GitHub Releases for updates, and opens the local dashboard.
 
+Running more than one local dashboard? The optional [Windows tray](windows/README.md) opens them from one icon without managing the servers.
+
 ### Tunnel Modes
 
 Switchable live from the dashboard (saved in `~/.easy-mcp/config.json`):
