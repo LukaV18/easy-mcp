@@ -24,6 +24,7 @@ To try a different configuration, exit the tray first.
 - Supply 1 to 8 distinct `Name=port` pairs. Names start with a letter or
   digit and use up to 24 ASCII letters, digits, spaces, underscores or
   hyphens, with no trailing spaces. Quote pairs with spaces: `"Lab A=9494"`.
+  Repeated spaces count as one, just like in browser window titles.
   Use short, non-sensitive labels: they appear in the menu and window title.
 - Omit `--browser` to try Edge, Brave, then Chrome in standard installation
   locations. Pass `--browser=edge`, `--browser=brave`, or `--browser=chrome`

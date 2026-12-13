@@ -38,9 +38,11 @@ namespace EasyMcp.Windows
                     throw new ArgumentException(usage);
                 int port = int.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture);
                 if (port > 65535) throw new ArgumentException("Invalid dashboard port.");
-                if (!names.Add(m.Groups[1].Value) || !ports.Add(port))
+                // Chromium collapses spaces in window titles. Use the same label for matching and uniqueness.
+                string name = Regex.Replace(m.Groups[1].Value, " +", " ");
+                if (!names.Add(name) || !ports.Add(port))
                     throw new ArgumentException("Use a distinct name and port for each dashboard.");
-                result.Add(new Dashboard(m.Groups[1].Value, port));
+                result.Add(new Dashboard(name, port));
             }
             return result.ToArray();
         }

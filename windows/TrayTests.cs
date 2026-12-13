@@ -68,6 +68,7 @@ internal static class TrayTests
     {
         Reject();
         Reject("A=1", "a=2");
+        Reject("Lab  One=9494", "lab One=9495");
         Reject("A=1", "B=1");
         Reject("A=0");
         Reject("A=65536");
@@ -80,9 +81,10 @@ internal static class TrayTests
         try { AppWindow.FindBrowser("unknown"); throw new Exception("Accepted arbitrary browser"); }
         catch (ArgumentException) { checks++; }
 
-        var panels = Dashboard.Parse(new[] { "Lab One=9494", "Beta=9495" });
+        var panels = Dashboard.Parse(new[] { "Lab   One=9494", "Beta=9495" });
         string browser = Process.GetCurrentProcess().MainModule.FileName;
         Check(!AppWindow.MatchesBrowserModule(null, browser), "Unavailable process module is not a window match");
+        Check(panels[0].Name == "Lab One", "Use the browser label in the tray menu");
         Check(panels[0].Title == "Easy MCP - Lab One [9494]", "Window caption");
         using (var first = new Form { Text = panels[0].Title })
         using (var second = new Form { Text = panels[1].Title }) {
