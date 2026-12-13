@@ -82,6 +82,7 @@ internal static class TrayTests
 
         var panels = Dashboard.Parse(new[] { "Lab One=9494", "Beta=9495" });
         string browser = Process.GetCurrentProcess().MainModule.FileName;
+        Check(!AppWindow.MatchesBrowserModule(null, browser), "Unavailable process module is not a window match");
         Check(panels[0].Title == "Easy MCP - Lab One [9494]", "Window caption");
         using (var first = new Form { Text = panels[0].Title })
         using (var second = new Form { Text = panels[1].Title }) {

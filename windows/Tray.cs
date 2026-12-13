@@ -110,6 +110,11 @@ namespace EasyMcp.Windows
             throw new FileNotFoundException("Browser not found. Check that the selected browser is installed in a standard location.");
         }
 
+        internal static bool MatchesBrowserModule(ProcessModule module, string browser)
+        {
+            return module != null && string.Equals(module.FileName, browser, StringComparison.OrdinalIgnoreCase);
+        }
+
         private static bool Matches(IntPtr window, string browser, string title)
         {
             if (!IsWindowVisible(window)) return false;
@@ -122,7 +127,7 @@ namespace EasyMcp.Windows
             if (pid == 0 || pid > int.MaxValue) return false;
             try {
                 using (var process = Process.GetProcessById((int)pid))
-                    return string.Equals(process.MainModule.FileName, browser, StringComparison.OrdinalIgnoreCase);
+                    return MatchesBrowserModule(process.MainModule, browser);
             } catch (ArgumentException) { return false; }
             catch (InvalidOperationException) { return false; }
             catch (Win32Exception) { return false; }
